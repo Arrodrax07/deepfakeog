@@ -1,0 +1,178 @@
+@theme {
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 3 7% 6%;
+    --foreground: 210 40% 96%;
+    --card: 12 6% 15%;
+    --card-foreground: 210 40% 96%;
+    --popover: 12 6% 15%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 262 80% 50%;
+    --primary-foreground: 210 40% 96%;
+    --secondary: 262 80% 50%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 33% 30%;
+    --muted-foreground: 215 14% 65%;
+    --accent: 262 80% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 96%;
+    --border: 217 33% 30%;
+    --input: 217 33% 30%;
+    --ring: 262 80% 50%;
+    --chart-1: 262 80% 50%;
+    --chart-2: 179 71% 46%;
+    --chart-3: 359 89% 55%;
+    --chart-4: 49 89% 45%;
+    --chart-5: 142 72% 50%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 3 7% 6%;
+    --foreground: 210 40% 96%;
+    --card: 12 6% 15%;
+    --card-foreground: 210 40% 96%;
+    --popover: 12 6% 15%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 262 80% 50%;
+    --primary-foreground: 210 40% 96%;
+    --secondary: 262 80% 50%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 217 33% 30%;
+    --muted-foreground: 215 14% 65%;
+    --accent: 262 80% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 96%;
+    --border: 217 33% 30%;
+    --input: 217 33% 30%;
+    --ring: 262 80% 50%;
+    --chart-1: 262 80% 50%;
+    --chart-2: 179 71% 46%;
+    --chart-3: 359 89% 55%;
+    --chart-4: 49 89% 45%;
+    --chart-5: 142 72% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .neon-border {
+    @apply border border-purple-500 shadow-[0_0_10px_rgba(168,85,247,0.5)];
+  }
+
+  .neon-glow {
+    @apply shadow-[0_0_20px_rgba(168,85,247,0.6)];
+  }
+
+  .glow-cyan {
+    @apply shadow-[0_0_20px_rgba(34,211,238,0.6)];
+  }
+
+  .gradient-cyber {
+    @apply bg-gradient-to-r from-purple-600 via-blue-500 to-cyan-400;
+  }
+
+  .scan-line {
+    background: linear-gradient(
+      90deg,
+      rgba(168, 85, 247, 0.03) 1px,
+      transparent 1px
+    );
+    background-size: 4px 4px;
+  }
+
+  .glassmorphism {
+    @apply backdrop-blur-md bg-white/[0.08] border border-white/10;
+  }
+
+  .glassmorphism-dark {
+    @apply backdrop-blur-lg bg-slate-900/30 border border-purple-500/10;
+  }
+
+  .glow-purple {
+    @apply shadow-[0_0_30px_rgba(168,85,247,0.5)];
+  }
+
+  .glow-cyan {
+    @apply shadow-[0_0_30px_rgba(34,211,238,0.5)];
+  }
+
+  .glow-pink {
+    @apply shadow-[0_0_30px_rgba(236,72,153,0.5)];
+  }
+
+  .gradient-mesh {
+    background: linear-gradient(
+      135deg,
+      #1e1b4b 0%,
+      #1e293b 25%,
+      #0f172a 50%,
+      #1e1b4b 75%,
+      #1e293b 100%
+    );
+  }
+
+  .gradient-animated {
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  .smooth-transition {
+    transition-property: transform, opacity, box-shadow;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300;
+  }
+
+  .hover-glow:hover {
+    @apply shadow-[0_0_20px_rgba(168,85,247,0.8)];
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
