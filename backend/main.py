@@ -3,13 +3,22 @@ Universal Deepfake Detector - FastAPI Backend
 Detects: Images · Audio · Video · Old GANs · Newest Diffusion AI · Real Media
 """
 
+from pathlib import Path
+from dotenv import load_dotenv
+
+# Load .env file from backend/ directory
+_env_path = Path(__file__).parent / ".env"
+if _env_path.exists():
+    load_dotenv(_env_path)
+else:
+    load_dotenv()  # tries default .env in cwd
+
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import JSONResponse, FileResponse
 import shutil, uuid, os, sys, time, logging
 
-# Ensure backend dir is on sys.path for all imports
 _BACKEND_DIR = os.path.abspath(os.path.dirname(__file__))
 if _BACKEND_DIR not in sys.path:
     sys.path.insert(0, _BACKEND_DIR)
@@ -19,6 +28,9 @@ from fusion import fuse
 from detectors.image_detector import ImageDetector
 from detectors.audio_detector import AudioDetector
 from detectors.video_detector import VideoDetector
+from middleware.auth import APIKeyAuthMiddleware
+from routes.history import router as history_router
+import storage
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -31,15 +43,20 @@ app = FastAPI(
     redoc_url="/redoc"
 )
 
+FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "http://localhost:3000")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[FRONTEND_ORIGIN],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Temporary directory for uploads (cross-platform)
+app.add_middleware(APIKeyAuthMiddleware)
+
+app.include_router(history_router, prefix="/history", tags=["history"])
+
 import tempfile
 TMP_DIR = os.path.join(tempfile.gettempdir(), "deepfake_uploads")
 os.makedirs(TMP_DIR, exist_ok=True)
@@ -68,6 +85,12 @@ async def load_models():
     except Exception as e:
         logger.error(f"✗ Video detector failed: {e}")
         app.state.vid_det = None
+
+    try:
+        await storage.init_db()
+        logger.info("✓ Detection history DB initialized")
+    except Exception as e:
+        logger.error(f"✗ History DB init failed: {e}")
 
     logger.info("All models initialized.")
 
@@ -118,6 +141,14 @@ async def detect(file: UploadFile = File(...)):
         result["media_info"] = media
 
         logger.info(f"Result: {result['verdict']} (score={result['score']}) in {result['time_ms']}ms")
+
+        # Save to detection history (fire-and-forget, don't block response)
+        result["timestamp"] = int(time.time() * 1000)
+        try:
+            await storage.save_detection(result)
+        except Exception as e:
+            logger.warning(f"Failed to save detection history: {e}")
+
         return result
 
     except HTTPException:
@@ -138,7 +169,8 @@ def health():
             "image": app.state.img_det is not None,
             "audio": app.state.aud_det is not None,
             "video": app.state.vid_det is not None,
-        }
+        },
+        "audio_keras": app.state.aud_det._keras_available if app.state.aud_det else False,
     }
 
 
@@ -162,15 +194,14 @@ def info():
             "fake": 0.65,
             "real": 0.40,
             "min_votes_for_fake": 1
-        }
+        },
+        "auth_required": bool(os.environ.get("API_KEYS", "").strip()),
     }
 
-
-# ── Serve Next.js frontend (built) from backend ────────────────────────────────
 FRONTEND_BUILD = os.path.join(os.path.dirname(__file__), "..", "frontend", "build")
 
 if os.path.isdir(FRONTEND_BUILD):
-    # Support Next.js static asset directories
+
     for folder in ["_next", "images", "models", "static"]:
         folder_path = os.path.join(FRONTEND_BUILD, folder)
         if os.path.isdir(folder_path):
@@ -179,17 +210,15 @@ if os.path.isdir(FRONTEND_BUILD):
     @app.get("/{full_path:path}", include_in_schema=False)
     async def serve_frontend(full_path: str):
         """Serve Next.js app for any non-API route."""
-        # Clean up path to prevent traversal and handle root
+     
         if not full_path:
             return FileResponse(os.path.join(FRONTEND_BUILD, "index.html"))
         
         file_path = os.path.join(FRONTEND_BUILD, full_path)
         
-        # If the file exists (e.g. avatar.jpg, placeholder.svg), serve it
         if os.path.isfile(file_path):
             return FileResponse(file_path)
             
-        # For SPA routing, serve index.html for unknown paths
         return FileResponse(os.path.join(FRONTEND_BUILD, "index.html"))
 
 

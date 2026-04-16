@@ -1,0 +1,80 @@
+======================================================================
+REAL FOLDER RESULTS (all images should be REAL)
+======================================================================
+  a - Copy.jpeg                                 | REAL       |  23.5% | PASS
+  a.jpeg                                        | REAL       |  23.5% | PASS
+  b.jpeg                                        | REAL       |  21.3% | PASS
+  c.jpeg                                        | REAL       |  21.7% | PASS
+  d.jpeg                                        | REAL       |  22.8% | PASS
+  e.jpeg                                        | REAL       |  22.2% | PASS
+  f.jpeg                                        | REAL       |  20.0% | PASS
+  g.jpeg                                        | REAL       |  24.4% | PASS
+  h.jpeg                                        | REAL       |  22.9% | PASS
+  i.jpeg                                        | REAL       |  20.2% | PASS
+  j.jpeg                                        | REAL       |  22.0% | PASS
+  k.jpeg                                        | REAL       |  11.4% | PASS
+  l.jpeg                                        | REAL       |  19.9% | PASS
+  m.jpeg                                        | REAL       |  23.4% | PASS
+  n.jpeg                                        | REAL       |  21.3% | PASS
+  o.jpeg                                        | REAL       |  20.6% | PASS
+  r.jpeg                                        | REAL       |  24.5% | PASS
+  s.jpeg                                        | REAL       |  23.2% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.00 AM.jpeg | REAL       |  23.8% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.01 AM (1). | REAL       |  28.8% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.01 AM (2). | REAL       |  34.8% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.01 AM.jpeg | REAL       |  25.6% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.02 AM.jpeg | REAL       |  40.4% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.03 AM.jpeg | REAL       |  26.8% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.30 AM.jpeg | REAL       |  26.8% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.32 AM.jpeg | REAL       |  29.3% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.33 AM.jpeg | REAL       |  23.8% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.34 AM.jpeg | REAL       |  26.6% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.35 AM.jpeg | REAL       |  23.6% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.36 AM.jpeg | REAL       |  32.7% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.37 AM (1). | REAL       |  25.3% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.37 AM.jpeg | REAL       |  29.0% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.39 AM (1). | REAL       |  36.3% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.39 AM.jpeg | REAL       |  26.3% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.40 AM.jpeg | REAL       |  37.0% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.51 AM (1). | REAL       |  23.3% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.51 AM.jpeg | REAL       |  22.6% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.53 AM (1). | REAL       |  30.8% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.53 AM.jpeg | REAL       |  25.8% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.54 AM (1). | REAL       |  24.0% | PASS
+  WhatsApp Image 2026-03-20 at 12.48.54 AM.jpeg | REAL       |  35.0% | PASS
+  WhatsApp Image 2026-03-20 at 12.50.09 AM (1). | REAL       |  26.6% | PASS
+  WhatsApp Image 2026-03-20 at 12.50.09 AM.jpeg | REAL       |  30.1% | PASS
+  WhatsApp Image 2026-03-20 at 12.50.30 AM (1). | REAL       |  33.2% | PASS
+  WhatsApp Image 2026-03-20 at 12.50.30 AM.jpeg | REAL       |  23.0% | PASS
+  WhatsApp Image 2026-03-20 at 4.16.24 AM (1).j | REAL       |  24.8% | PASS
+  WhatsApp Image 2026-03-20 at 4.16.24 AM.jpeg  | REAL       |  29.1% | PASS
+  WhatsApp Image 2026-03-20 at 4.16.25 AM (1).j | REAL       |  31.2% | PASS
+  WhatsApp Image 2026-03-20 at 4.16.25 AM.jpeg  | REAL       |  38.9% | PASS
+
+Real folder: 49/49 correctly identified as REAL
+
+======================================================================
+FAKE FOLDER RESULTS (all images should be FAKE)
+======================================================================
+  ai.jpeg                                       | FAKE       |  70.3% | PASS
+  fake.jpg                                      | FAKE       |  68.4% | PASS
+  fake_1.jpg                                    | FAKE       |  70.7% | PASS
+  fake_10.jpg                                   | FAKE       |  73.2% | PASS
+  fake_2.jpg                                    | FAKE       |  72.2% | PASS
+  fake_3.jpg                                    | FAKE       |  72.6% | PASS
+  fake_4.jpg                                    | FAKE       |  85.2% | PASS
+  fake_5.jpg                                    | FAKE       |  72.3% | PASS
+  fake_6.jpg                                    | FAKE       |  73.1% | PASS
+  fake_7.jpg                                    | FAKE       |  71.9% | PASS
+  fake_8.jpg                                    | FAKE       |  70.8% | PASS
+  fake_9.jpg                                    | FAKE       |  70.1% | PASS
+  real_test.jpg                                 | FAKE       |  71.5% | PASS
+  te.png                                        | FAKE       |  68.7% | PASS
+  tes.png                                       | FAKE       |  66.5% | PASS
+  WhatsApp Image 2026-03-20 at 12.19.32 AM a.jp | FAKE       |  69.3% | PASS
+  WhatsApp Image 2026-03-20 at 12.19.32 AM.jpeg | FAKE       |  72.1% | PASS
+  WhatsApp Image 2026-03-20 at 12.20.23 AM b.jp | FAKE       |  72.8% | PASS
+
+Fake folder: 18/18 correctly identified as FAKE
+
+OVERALL ACCURACY: 67/67 = 100.0%

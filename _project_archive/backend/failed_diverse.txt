@@ -1,0 +1,2 @@
+real,C:/Users/Paresh/deepfake_detector/backend/test_diverse\real_cat.jpg
+real,C:/Users/Paresh/deepfake_detector/backend/test_diverse\real_face.jpg

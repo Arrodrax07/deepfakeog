@@ -1,0 +1,7 @@
+TESTING DIVERSE IMAGES AFTER FINETUNE:
+fake_cyberpunk.png        ->  68.0% FAKE  |  PASS
+fake_macro.png            ->  70.0% FAKE  |  PASS
+fake_selfie.png           ->  76.5% FAKE  |  PASS
+real_cat.jpg              ->  38.3% FAKE  |  PASS
+real_face.jpg             ->  43.5% FAKE  |  PASS
+real_landscape.jpg        ->  17.8% FAKE  |  PASS

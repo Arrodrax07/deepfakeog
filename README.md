@@ -165,6 +165,37 @@ python training/train_clip_head.py --real ./data/real --fake ./data/fake
 # Saves to models/clip_head.pth
 ```
 
+### Enable CLIP Semantic Layer (improves new AI image detection)
+
+CLIP adds a semantic analysis layer that detects AI-generated images by checking if visual content is "out-of-distribution" compared to real photography. It requires ~1.2GB download on first use.
+
+```bash
+# 1. Install deep learning dependencies
+cd backend
+pip install torch torchvision transformers
+
+# 2. Set environment variable
+# Windows (cmd):
+set ENABLE_CLIP=1
+# Windows (PowerShell):
+$env:ENABLE_CLIP="1"
+# macOS/Linux:
+export ENABLE_CLIP=1
+
+# 3. Verify CLIP head exists
+ls backend/models/clip_head.pth
+# (If missing, train it first: python training/train_clip_head.py)
+
+# 4. Restart the backend
+uvicorn main:app --reload --port 8000
+```
+
+Expected startup log: `CLIP semantic layer enabled (ViT-L/14 + fine-tuned head)`
+
+**Performance note:** CLIP inference adds ~2-5s per image on CPU; GPU recommended for production.
+
+---
+
 ### Load FTCN for Video (improves temporal video detection)
 
 ```bash

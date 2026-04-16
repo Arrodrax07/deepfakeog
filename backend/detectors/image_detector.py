@@ -2,6 +2,7 @@ import logging
 import os
 import sys
 import numpy as np
+import torch
 
 logger = logging.getLogger(__name__)
 
@@ -11,7 +12,28 @@ if _BACKEND_DIR not in sys.path:
     sys.path.insert(0, _BACKEND_DIR)
 
 
+
+class CLIPHead(torch.nn.Module):
+    def __init__(self, in_dim=768, hidden=256, dropout=0.3):
+        super().__init__()
+        import torch
+        self.net = torch.nn.Sequential(
+            torch.nn.Linear(in_dim, hidden),
+            torch.nn.BatchNorm1d(hidden),
+            torch.nn.GELU(),
+            torch.nn.Dropout(dropout),
+            torch.nn.Linear(hidden, 64),
+            torch.nn.GELU(),
+            torch.nn.Dropout(dropout // 2),
+            torch.nn.Linear(64, 2),
+        )
+
+    def forward(self, x):
+        return self.net(x)
+
+
 class ImageDetector:
+
     def __init__(self):
         self._load_ml_model()
         # CLIP is optional — only load if ENABLE_CLIP=1 env var is set
@@ -83,7 +105,9 @@ class ImageDetector:
 
             self.clip = CLIPModel.from_pretrained("openai/clip-vit-large-patch14")
             self.clip_proc = CLIPProcessor.from_pretrained("openai/clip-vit-large-patch14")
-            self.clip_head = torch.nn.Linear(768, 2)
+            
+            # Use the correct architecture for the trained head
+            self.clip_head = CLIPHead(in_dim=768, hidden=256, dropout=0.3)
 
             head_path = os.path.join(os.path.dirname(__file__), "..", "models", "clip_head.pth")
             if os.path.exists(head_path):

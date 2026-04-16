@@ -1,0 +1,29 @@
+Loading original OLD model...
+Extracting features for 200 PAST REAL and 220 targeted FAKE...
+Scaling data with EXACT EXISTING scaler...
+Layering knowledge: Modifying EXISTING estimators (warm_start)... no new model!
+Saving layered knowledge directly back to old model file...
+
+--------------------------------------------------
+FINETUNING COMPLETE! Testing the entirety of the fake/ folder + New Gens...
+--------------------------------------------------
+ai.jpeg                        ->   90.6% [FAKE]
+fake.jpg                       ->   91.5% [FAKE]
+fake_1.jpg                     ->   91.9% [FAKE]
+fake_10.jpg                    ->   92.0% [FAKE]
+fake_2.jpg                     ->   91.9% [FAKE]
+fake_3.jpg                     ->   91.6% [FAKE]
+fake_4.jpg                     ->   92.1% [FAKE]
+fake_5.jpg                     ->   91.4% [FAKE]
+fake_6.jpg                     ->   92.1% [FAKE]
+fake_7.jpg                     ->   91.8% [FAKE]
+fake_8.jpg                     ->   91.5% [FAKE]
+fake_9.jpg                     ->   90.5% [FAKE]
+real_test.jpg                  ->   91.5% [FAKE]
+te.png                         ->   90.6% [FAKE]
+tes.png                        ->   90.4% [FAKE]
+WhatsApp Image 2026-03-20 at 12.19.32 AM a.jpeg ->   91.7% [FAKE]
+WhatsApp Image 2026-03-20 at 12.19.32 AM.jpeg ->   92.3% [FAKE]
+WhatsApp Image 2026-03-20 at 12.20.23 AM b.jpeg ->   92.1% [FAKE]
+ai_face_new_1.png              ->   78.9% [FAKE]
+ai_scene_new_2.png             ->   68.4% [FAKE]

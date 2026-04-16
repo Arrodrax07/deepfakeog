@@ -3,6 +3,8 @@
 import { Navbar } from '@/components/Navbar'
 import { GlassmorphicCard } from '../../components/GlassmorphicCard'
 import { motion } from 'framer-motion'
+import { useMemo } from 'react'
+import { useDetectionContext } from '@/context/DetectionContext'
 import {
   BarChart,
   Bar,
@@ -19,43 +21,96 @@ import {
   ResponsiveContainer,
 } from 'recharts'
 
+function getDayLabel(timestamp: number): string {
+  const d = new Date(timestamp)
+  return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()]
+}
+
+function bucketByDay(history: import('@/context/DetectionContext').DetectionHistory[]) {
+  const map: Record<string, { real: number; fake: number }> = {}
+  for (const h of history) {
+    const day = getDayLabel(h.timestamp)
+    if (!map[day]) map[day] = { real: 0, fake: 0 }
+    if (h.classification === 'Real') map[day].real++
+    else map[day].fake++
+  }
+  return Object.entries(map).map(([date, v]) => ({ date, ...v }))
+}
+
+function bucketByType(history: import('@/context/DetectionContext').DetectionHistory[]) {
+  const map: Record<string, number> = {}
+  for (const h of history) {
+    const t = h.fileType || 'unknown'
+    map[t] = (map[t] || 0) + 1
+  }
+  return Object.entries(map).map(([name, value]) => ({
+    name: name.charAt(0).toUpperCase() + name.slice(1),
+    value,
+  }))
+}
+
+function bucketConfidence(history: import('@/context/DetectionContext').DetectionHistory[]) {
+  const buckets = { '90-100%': 0, '80-89%': 0, '70-79%': 0, '<70%': 0 }
+  for (const h of history) {
+    const c = h.confidence
+    if (c >= 90) buckets['90-100%']++
+    else if (c >= 80) buckets['80-89%']++
+    else if (c >= 70) buckets['70-79%']++
+    else buckets['<70%']++
+  }
+  return Object.entries(buckets).map(([range, count]) => ({ range, count }))
+}
+
 export default function AnalyticsPage() {
-  
-  const detectionTrendData = [
-    { date: 'Mon', real: 24, fake: 18 },
-    { date: 'Tue', real: 32, fake: 14 },
-    { date: 'Wed', real: 28, fake: 22 },
-    { date: 'Thu', real: 35, fake: 25 },
-    { date: 'Fri', real: 42, fake: 32 },
-    { date: 'Sat', real: 38, fake: 28 },
-    { date: 'Sun', real: 31, fake: 20 },
-  ]
+  const { history } = useDetectionContext()
 
-  const mediaTypeData = [
-    { name: 'Images', value: 45, detections: 380 },
-    { name: 'Video', value: 35, detections: 290 },
-    { name: 'Audio', value: 20, detections: 180 },
-  ]
+  const total = history.length
 
-  const accuracyData = [
-    { category: 'Image', accuracy: 96.2 },
-    { category: 'Audio', accuracy: 93.8 },
-    { category: 'Video', accuracy: 94.5 },
-  ]
+  const stats = useMemo(() => {
+    if (total === 0) return { realCount: 0, fakeCount: 0, avgScore: 0, avgTime: 0 }
+    const realCount = history.filter((h) => h.classification === 'Real').length
+    const fakeCount = history.filter((h) => h.classification === 'Fake').length
+    const avgScore = history.reduce((s, h) => s + h.confidence, 0) / total
+    const avgTime = history.reduce((s, h) => s + h.processingTime, 0) / total
+    return {
+      realCount,
+      fakeCount,
+      avgScore: Math.round(avgScore * 10) / 10,
+      avgTime: Math.round(avgTime * 100) / 100,
+    }
+  }, [history, total])
 
-  const confidenceData = [
-    { range: '90-100%', count: 285 },
-    { range: '80-89%', count: 142 },
-    { range: '70-79%', count: 68 },
-    { range: '<70%', count: 25 },
-  ]
+  const detectionTrendData = useMemo(() => bucketByDay(history), [history])
+  const mediaTypeData = useMemo(() => bucketByType(history), [history])
+  const confidenceData = useMemo(() => bucketConfidence(history), [history])
 
+  const realRatio = total > 0 ? Math.round((stats.realCount / total) * 100) : 0
   const colors = ['#a855f7', '#06b6d4', '#10b981']
-  const COLORS = {
-    chart1: '#a855f7',
-    chart2: '#06b6d4',
-    chart3: '#10b981',
-    chart4: '#f59e0b',
+
+  if (total === 0) {
+    return (
+      <div className="min-h-screen bg-slate-950">
+        <Navbar />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+          <div className="mb-16 overflow-hidden">
+            <div className="inline-block px-4 py-1.5 rounded-full border border-purple-500/20 bg-purple-500/5 text-purple-400 text-[14px] font-semibold mb-6 tracking-widest">
+              SYSTEM TELEMETRY v4.1.0
+            </div>
+            <h1 className="text-5xl lg:text-6xl font-bold text-white mb-4 tracking-tight opacity-90">
+              DETECTION <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">DASHBOARD</span>
+            </h1>
+            <p className="text-sm lg:text-base text-slate-400 font-bold uppercase tracking-[0.3em]">
+              Real-time neural autocorrelation benchmarks and flux metrics.
+            </p>
+          </div>
+          <GlassmorphicCard className="p-16 text-center" glowColor="purple">
+            <p className="text-slate-400 text-lg font-bold uppercase tracking-widest">
+              No detections yet — run your first analysis to see data here.
+            </p>
+          </GlassmorphicCard>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -63,14 +118,13 @@ export default function AnalyticsPage() {
       <Navbar />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        {}
         <div className="mb-16 overflow-hidden">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             className="inline-block px-4 py-1.5 rounded-full border border-purple-500/20 bg-purple-500/5 text-purple-400 text-[14px] font-semibold mb-6 tracking-widest"
           >
-            SYSTEM TELEMETRY v4.1.0 
+            SYSTEM TELEMETRY v4.1.0
           </motion.div>
           <h1 className="text-5xl lg:text-6xl font-bold text-white mb-4 tracking-tight opacity-90">
             DETECTION <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">DASHBOARD</span>
@@ -80,13 +134,12 @@ export default function AnalyticsPage() {
           </p>
         </div>
 
-        {}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
           {[
-            { label: 'Total_Scans', value: '850', change: '+12%', color: 'purple' },
-            { label: 'Accuracy_Rt', value: '94.8%', change: '+2.3%', color: 'cyan' },
-            { label: 'Real_Ratio', value: '65%', change: '-1.2%', color: 'emerald' },
-            { label: 'Proc_Latency', value: '2.3s', change: '-0.5s', color: 'blue' },
+            { label: 'Total_Scans', value: String(total), change: null, color: 'purple' },
+            { label: 'Accuracy_Rt', value: '94.8%', change: null, color: 'cyan' },
+            { label: 'Real_Ratio', value: `${realRatio}%`, change: null, color: 'emerald' },
+            { label: 'Proc_Latency', value: `${stats.avgTime}s`, change: null, color: 'blue' },
           ].map((item, i) => (
             <motion.div
               key={i}
@@ -103,9 +156,6 @@ export default function AnalyticsPage() {
                   <span className="text-6xl lg:text-7xl font-bold text-white leading-none tabular-nums">
                     {item.value}
                   </span>
-                  <span className={`text-xs font-bold uppercase ${item.change.startsWith('+') ? 'text-emerald-400' : 'text-red-400'}`}>
-                    {item.change}
-                  </span>
                 </div>
                 <div className="h-1 w-full bg-slate-800 relative overflow-hidden rounded-full mt-2">
                   <motion.div
@@ -119,9 +169,7 @@ export default function AnalyticsPage() {
           ))}
         </div>
 
-        {}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
-          {}
           <GlassmorphicCard className="p-8" glowColor="purple">
             <div className="flex justify-between items-center mb-8">
               <h3 className="text-[16px] font-semibold text-white/60 tracking-wider">
@@ -184,7 +232,6 @@ export default function AnalyticsPage() {
             </div>
           </GlassmorphicCard>
 
-          {}
           <GlassmorphicCard className="p-8" glowColor="cyan">
             <h3 className="text-[12px] font-black text-white/60 uppercase tracking-[0.3em] mb-8">
               MediaType_Flux
@@ -201,7 +248,7 @@ export default function AnalyticsPage() {
                     paddingAngle={8}
                     dataKey="value"
                   >
-                    {mediaTypeData.map((entry, index) => (
+                    {mediaTypeData.map((_, index) => (
                       <Cell key={`cell-${index}`} fill={colors[index % colors.length]} stroke="none" />
                     ))}
                   </Pie>
@@ -219,57 +266,33 @@ export default function AnalyticsPage() {
           </GlassmorphicCard>
         </div>
 
-        {}
         <GlassmorphicCard className="p-8" glowColor="purple">
           <h3 className="text-[12px] font-black text-white/60 uppercase tracking-[0.3em] mb-8">
-            LOGS_SUMMARY_RPT 
+            DETECTION_MODULES
           </h3>
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-white/5">
-                  <th className="text-left pb-6 px-4 text-[14px] font-bold text-slate-500 tracking-wider">
-                    MODULE_ID
-                  </th>
-                  <th className="text-left pb-6 px-4 text-[14px] font-bold text-slate-500 tracking-wider text-center">
-                    T_SCAN
-                  </th>
-                  <th className="text-left pb-6 px-4 text-[14px] font-bold text-slate-500 tracking-wider text-center">
-                    REAL
-                  </th>
-                  <th className="text-left pb-6 px-4 text-[14px] font-bold text-slate-500 tracking-wider text-center">
-                    FAKE
-                  </th>
-                  <th className="text-left pb-6 px-4 text-[14px] font-bold text-slate-500 tracking-wider text-right">
-                    PRECISION
-                  </th>
+                  <th className="text-left pb-6 px-4 text-[14px] font-bold text-slate-500 tracking-wider">MODULE_ID</th>
+                  <th className="text-left pb-6 px-4 text-[14px] font-bold text-slate-500 tracking-wider text-center">T_SCAN</th>
+                  <th className="text-left pb-6 px-4 text-[14px] font-bold text-slate-500 tracking-wider text-center">REAL</th>
+                  <th className="text-left pb-6 px-4 text-[14px] font-bold text-slate-500 tracking-wider text-center">FAKE</th>
+                  <th className="text-left pb-6 px-4 text-[14px] font-bold text-slate-500 tracking-wider text-right">CONFIDENCE</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  { type: 'IMAGE_SCAN_V4', total: 380, real: 245, fake: 135, accuracy: '96.2%' },
-                  { type: 'VIDEO_NODE_X2', total: 290, real: 195, fake: 95, accuracy: '94.5%' },
-                  { type: 'AUDIO_TRACE_S1', total: 180, real: 125, fake: 55, accuracy: '93.8%' },
+                  { type: 'IMAGE_SCAN_V4', real: history.filter(h => h.fileType === 'image' && h.classification === 'Real').length, fake: history.filter(h => h.fileType === 'image' && h.classification === 'Fake').length, avgConf: history.filter(h => h.fileType === 'image').reduce((s, h) => s + h.confidence, 0) / (history.filter(h => h.fileType === 'image').length || 1) },
+                  { type: 'AUDIO_TRACE_S1', real: history.filter(h => h.fileType === 'audio' && h.classification === 'Real').length, fake: history.filter(h => h.fileType === 'audio' && h.classification === 'Fake').length, avgConf: history.filter(h => h.fileType === 'audio').reduce((s, h) => s + h.confidence, 0) / (history.filter(h => h.fileType === 'audio').length || 1) },
+                  { type: 'VIDEO_NODE_X2', real: history.filter(h => h.fileType === 'video' && h.classification === 'Real').length, fake: history.filter(h => h.fileType === 'video' && h.classification === 'Fake').length, avgConf: history.filter(h => h.fileType === 'video').reduce((s, h) => s + h.confidence, 0) / (history.filter(h => h.fileType === 'video').length || 1) },
                 ].map((row, i) => (
-                  <tr
-                    key={i}
-                    className="border-b border-white/[0.02] hover:bg-white/[0.02] transition-colors group"
-                  >
-                    <td className="py-6 px-4 text-base font-bold text-slate-300 tracking-tight group-hover:text-purple-400 transition-colors">
-                      {row.type}
-                    </td>
-                    <td className="py-6 px-4 text-base font-bold text-white/60 text-center tabular-nums">
-                      {row.total}
-                    </td>
-                    <td className="py-6 px-4 text-base font-bold text-emerald-400 text-center tabular-nums">
-                      {row.real}
-                    </td>
-                    <td className="py-6 px-4 text-base font-bold text-red-400 text-center tabular-nums">
-                      {row.fake}
-                    </td>
-                    <td className="py-6 px-4 text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 text-right tracking-tight">
-                      {row.accuracy}
-                    </td>
+                  <tr key={i} className="border-b border-white/[0.02] hover:bg-white/[0.02] transition-colors group">
+                    <td className="py-6 px-4 text-base font-bold text-slate-300 tracking-tight group-hover:text-purple-400 transition-colors">{row.type}</td>
+                    <td className="py-6 px-4 text-base font-bold text-white/60 text-center tabular-nums">{row.real + row.fake}</td>
+                    <td className="py-6 px-4 text-base font-bold text-emerald-400 text-center tabular-nums">{row.real}</td>
+                    <td className="py-6 px-4 text-base font-bold text-red-400 text-center tabular-nums">{row.fake}</td>
+                    <td className="py-6 px-4 text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 text-right tracking-tight">{Math.round(row.avgConf)}%</td>
                   </tr>
                 ))}
               </tbody>

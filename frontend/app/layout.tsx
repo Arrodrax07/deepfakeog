@@ -5,6 +5,7 @@ import { Outfit } from 'next/font/google'
 import './globals.css'
 import { SmoothScrollProvider } from '@/components/cinematic/SmoothScrollProvider'
 import { Cursor } from '@/components/cinematic/Cursor'
+import { DetectionProvider } from '@/context/DetectionContext'
 
 const outfit = Outfit({
   subsets: ['latin'],
@@ -25,10 +26,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={outfit.variable}>
       <body className="font-sans antialiased dark bg-slate-950 text-slate-50 selection:bg-cyan-500/30 selection:text-cyan-200" suppressHydrationWarning>
-        <SmoothScrollProvider>
-          {children}
-          <Cursor />
-        </SmoothScrollProvider>
+        <DetectionProvider>
+          <SmoothScrollProvider>
+            {children}
+            <Cursor />
+          </SmoothScrollProvider>
+        </DetectionProvider>
       </body>
     </html>
   )

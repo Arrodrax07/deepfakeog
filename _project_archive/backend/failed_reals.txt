@@ -1,0 +1,17 @@
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.48.01 AM (1).jpeg,51.7
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.48.01 AM (2).jpeg,54.0
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.48.02 AM.jpeg,89.5
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.48.03 AM.jpeg,56.7
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.48.30 AM.jpeg,62.2
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.48.32 AM.jpeg,58.7
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.48.34 AM.jpeg,55.4
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.48.36 AM.jpeg,71.1
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.48.37 AM.jpeg,59.7
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.48.39 AM (1).jpeg,81.0
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.48.40 AM.jpeg,65.5
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.48.53 AM (1).jpeg,56.7
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.48.54 AM.jpeg,61.2
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.50.09 AM (1).jpeg,56.5
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 12.50.30 AM (1).jpeg,62.7
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 4.16.24 AM.jpeg,60.3
+C:/Users/Paresh/deepfake_detector/real\WhatsApp Image 2026-03-20 at 4.16.25 AM.jpeg,92.9

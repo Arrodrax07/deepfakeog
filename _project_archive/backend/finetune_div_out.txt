@@ -1,0 +1,17 @@
+Loading original OLD model...
+Extracting features...
+Scaling data with EXACT EXISTING scaler...
+Layering knowledge: Modifying EXISTING estimators (warm_start)... no new model!
+Saving layered knowledge directly back to old model file...
+
+--------------------------------------------------
+FINETUNING COMPLETE! Testing the Diverse test folder...
+--------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Paresh\deepfake_detector\backend\finetune_diverse.py", line 96, in <module>
+    print(f"{name:<25} -> {score:5.1f}% FAKE  |  {status}")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Paresh\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2705' in position 45: character maps to <undefined>

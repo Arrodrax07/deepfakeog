@@ -25,9 +25,9 @@ WEIGHTS = {
     }
 }
 
-FAKE_THRESHOLD      = 0.65   # Catch clear fakes while minimizing false positives
-REAL_THRESHOLD      = 0.40   # Below this = confident real
-MIN_VOTES_FOR_FAKE  = 1      # At least 1 active layer must exceed 0.70
+FAKE_THRESHOLD      = 0.60   # Catch clear fakes while minimizing false positives
+REAL_THRESHOLD      = 0.45   # Below this = confident real
+MIN_VOTES_FOR_FAKE  = 0      # Trust the weighted ensemble sum
 
 # Video has inherently noisier signals; use a lower threshold
 VIDEO_FAKE_THRESHOLD = 0.55

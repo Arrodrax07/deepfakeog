@@ -1,0 +1,98 @@
+
+============================================================
+  SPATIAL MODEL FINE-TUNER ΓÇö warm_start incremental update
+============================================================
+
+  Loaded model: 4750 training samples in memory
+  GBC trees: 820  |  RF trees: 820
+
+  Extracting features from real/ folder...
+  REAL [1/49] a - Copy.jpeg
+  REAL [2/49] a.jpeg
+  REAL [3/49] b.jpeg
+  REAL [4/49] c.jpeg
+  REAL [5/49] d.jpeg
+  REAL [6/49] e.jpeg
+  REAL [7/49] f.jpeg
+  REAL [8/49] g.jpeg
+  REAL [9/49] h.jpeg
+  REAL [10/49] i.jpeg
+  REAL [11/49] j.jpeg
+  REAL [12/49] k.jpeg
+  REAL [13/49] l.jpeg
+  REAL [14/49] m.jpeg
+  REAL [15/49] n.jpeg
+  REAL [16/49] o.jpeg
+  REAL [17/49] r.jpeg
+  REAL [18/49] s.jpeg
+  REAL [19/49] WhatsApp Image 2026-03-20 at 12.48.00 AM.jpeg
+  REAL [20/49] WhatsApp Image 2026-03-20 at 12.48.01 AM (1).
+  REAL [21/49] WhatsApp Image 2026-03-20 at 12.48.01 AM (2).
+  REAL [22/49] WhatsApp Image 2026-03-20 at 12.48.01 AM.jpeg
+  REAL [23/49] WhatsApp Image 2026-03-20 at 12.48.02 AM.jpeg
+  REAL [24/49] WhatsApp Image 2026-03-20 at 12.48.03 AM.jpeg
+  REAL [25/49] WhatsApp Image 2026-03-20 at 12.48.30 AM.jpeg
+  REAL [26/49] WhatsApp Image 2026-03-20 at 12.48.32 AM.jpeg
+  REAL [27/49] WhatsApp Image 2026-03-20 at 12.48.33 AM.jpeg
+  REAL [28/49] WhatsApp Image 2026-03-20 at 12.48.34 AM.jpeg
+  REAL [29/49] WhatsApp Image 2026-03-20 at 12.48.35 AM.jpeg
+  REAL [30/49] WhatsApp Image 2026-03-20 at 12.48.36 AM.jpeg
+  REAL [31/49] WhatsApp Image 2026-03-20 at 12.48.37 AM (1).
+  REAL [32/49] WhatsApp Image 2026-03-20 at 12.48.37 AM.jpeg
+  REAL [33/49] WhatsApp Image 2026-03-20 at 12.48.39 AM (1).
+  REAL [34/49] WhatsApp Image 2026-03-20 at 12.48.39 AM.jpeg
+  REAL [35/49] WhatsApp Image 2026-03-20 at 12.48.40 AM.jpeg
+  REAL [36/49] WhatsApp Image 2026-03-20 at 12.48.51 AM (1).
+  REAL [37/49] WhatsApp Image 2026-03-20 at 12.48.51 AM.jpeg
+  REAL [38/49] WhatsApp Image 2026-03-20 at 12.48.53 AM (1).
+  REAL [39/49] WhatsApp Image 2026-03-20 at 12.48.53 AM.jpeg
+  REAL [40/49] WhatsApp Image 2026-03-20 at 12.48.54 AM (1).
+  REAL [41/49] WhatsApp Image 2026-03-20 at 12.48.54 AM.jpeg
+  REAL [42/49] WhatsApp Image 2026-03-20 at 12.50.09 AM (1).
+  REAL [43/49] WhatsApp Image 2026-03-20 at 12.50.09 AM.jpeg
+  REAL [44/49] WhatsApp Image 2026-03-20 at 12.50.30 AM (1).
+  REAL [45/49] WhatsApp Image 2026-03-20 at 12.50.30 AM.jpeg
+  REAL [46/49] WhatsApp Image 2026-03-20 at 4.16.24 AM (1).j
+  REAL [47/49] WhatsApp Image 2026-03-20 at 4.16.24 AM.jpeg
+  REAL [48/49] WhatsApp Image 2026-03-20 at 4.16.25 AM (1).j
+  REAL [49/49] WhatsApp Image 2026-03-20 at 4.16.25 AM.jpeg
+
+
+  Extracting features from fake/ folder...
+  FAKE [1/18] fake.jpg
+  FAKE [2/18] fake_1.jpg
+  FAKE [3/18] fake_10.jpg
+  FAKE [4/18] fake_2.jpg
+  FAKE [5/18] fake_3.jpg
+  FAKE [6/18] fake_4.jpg
+  FAKE [7/18] fake_5.jpg
+  FAKE [8/18] fake_6.jpg
+  FAKE [9/18] fake_7.jpg
+  FAKE [10/18] fake_8.jpg
+  FAKE [11/18] fake_9.jpg
+  FAKE [12/18] real_test.jpg
+  FAKE [13/18] ai.jpeg
+  FAKE [14/18] WhatsApp Image 2026-03-20 at 12.19.32 AM a.jp
+  FAKE [15/18] WhatsApp Image 2026-03-20 at 12.19.32 AM.jpeg
+  FAKE [16/18] WhatsApp Image 2026-03-20 at 12.20.23 AM b.jp
+  FAKE [17/18] te.png
+  FAKE [18/18] tes.png
+
+
+  New samples: 67 (49 real, 18 fake)
+  Class balance: 49 real vs 18 fake
+
+  Fine-tuning GradientBoosting: 820 -> 880 trees...
+  Done. GBC trees: 880
+
+  Fine-tuning RandomForest: 820 -> 880 trees...
+  Done. RF trees: 880
+
+  Accuracy on new data:
+    Real: 100.0%  |  Fake: 100.0%  |  Overall: 100.0%
+
+  Model saved ΓåÆ C:/Users/Paresh/deepfake_detector\backend\models\deepfake_model.pkl
+  Total samples seen: 4817
+
+  Restart the backend to apply the updated model.
+

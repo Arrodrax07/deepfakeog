@@ -11,6 +11,7 @@ import { NeuralNetworkBg } from '@/components/NeuralNetworkBg'
 import { CursorTrail } from '@/components/CursorTrail'
 import { GlassmorphicCard } from '@/components/GlassmorphicCard'
 import { uploadAndDetect } from '@/services/apiService'
+import { useDetectionContext } from '@/context/DetectionContext'
 
 export default function DetectPage() {
   const [isLoading, setIsLoading] = useState(false)
@@ -18,6 +19,7 @@ export default function DetectPage() {
   const [error, setError] = useState<string | null>(null)
   const [uploadedFile, setUploadedFile] = useState<File | null>(null)
   const [mounted, setMounted] = useState(false)
+  const { addToHistory } = useDetectionContext()
 
   useEffect(() => {
     setMounted(true)
@@ -30,8 +32,21 @@ export default function DetectPage() {
     setIsLoading(true)
 
     try {
-      const detectionResult = await uploadAndDetect(file)
+      const { result: detectionResult, raw } = await uploadAndDetect(file)
       setResult(detectionResult)
+
+      // Add to detection history
+      addToHistory({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        fileName: raw.filename || file.name,
+        fileType: raw.modality || 'unknown',
+        timestamp: Date.now(),
+        classification: detectionResult.classification,
+        confidence: detectionResult.confidence,
+        riskLevel: detectionResult.riskLevel,
+        processingTime: detectionResult.processingTime,
+        details: detectionResult.details,
+      })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An error occurred during detection')
     } finally {
@@ -48,7 +63,6 @@ export default function DetectPage() {
   if (!mounted) {
     return (
       <div className="min-h-screen bg-slate-950 relative overflow-hidden" suppressHydrationWarning>
-        {/* Placeholder to match the server-rendered HTML perfectly */}
       </div>
     )
   }
@@ -61,7 +75,6 @@ export default function DetectPage() {
       <Navbar />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 z-10" suppressHydrationWarning>
-        {}
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: -20 }}
@@ -70,7 +83,7 @@ export default function DetectPage() {
           suppressHydrationWarning
         >
           <div className="inline-block px-4 py-1.5 rounded-full border border-purple-500/20 bg-purple-500/5 text-purple-400 text-[14px] font-semibold mb-6 tracking-widest">
-            ANALYSIS CLUSTER 01 
+            ANALYSIS CLUSTER 01
           </div>
           <h1 className="text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight opacity-90">
             MEDIA <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400">DETECTION</span>
@@ -80,7 +93,6 @@ export default function DetectPage() {
           </p>
         </motion.div>
 
-        {}
         <div className="max-w-2xl mx-auto" suppressHydrationWarning>
           {!result && !isLoading && (
             <motion.div
@@ -91,7 +103,6 @@ export default function DetectPage() {
             >
               <FileUpload onFileSelect={handleFileSelect} isLoading={isLoading} />
 
-              {}
               <motion.div
                 className="grid grid-cols-1 md:grid-cols-3 gap-6"
                 variants={{
@@ -144,7 +155,6 @@ export default function DetectPage() {
             </motion.div>
           )}
 
-          {}
           {isLoading && (
             <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
@@ -157,7 +167,6 @@ export default function DetectPage() {
             </motion.div>
           )}
 
-          {}
           {result && !isLoading && (
             <motion.div
               className="space-y-8"
@@ -167,7 +176,6 @@ export default function DetectPage() {
             >
               <ResultsDisplay result={result} />
 
-              {}
               <motion.div
                 className="flex flex-col sm:flex-row gap-4 justify-center items-center"
                 initial={{ opacity: 0, y: 20 }}
@@ -197,7 +205,6 @@ export default function DetectPage() {
             </motion.div>
           )}
 
-          {}
           {error && (
             <ErrorState
               title="Detection Error"

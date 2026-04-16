@@ -1,0 +1,33 @@
+# DeepScan - Universal Deepfake Detector Frontend
+# ---------------------------------------------------------
+# NOTE: This is a Next.js (React) project. 
+# While this file lists core requirements, the source of truth
+# is 'package.json'. 
+#
+# INSTALL COMMAND:
+# npm install
+# ---------------------------------------------------------
+
+# --- Core Framework ---
+next>=15.0.0
+react>=19.0.0
+react-dom>=19.0.0
+
+# --- UI & Styling ---
+tailwindcss>=3.4.0
+framer-motion>=11.0.0    # Butterworth smooth animations
+lucide-react>=0.300.0   # Cinematic icons
+shadcn/ui               # Foundation components
+
+# --- 3D & Cinematic Effects ---
+three>=0.160.0          # WebGL rendering
+@react-three/fiber      # React Three.js bridge
+@react-three/drei       # 3D utilities
+gsap>=3.12.0            # Advanced motion tweens
+lenis>=1.0.0            # Inertial smooth scrolling
+
+# --- Analysis & Logic ---
+face-api.js>=0.22.0     # Client-side facial detection
+zod>=3.20.0             # Schema validation
+react-hook-form>=7.45.0 # Form handling
+sonner>=1.0.0           # Cinematic toast notifications

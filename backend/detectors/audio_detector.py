@@ -26,6 +26,7 @@ class AudioDetector:
 
     def _load_keras_model(self):
         """Load Keras CNN audio deepfake model (91 mel bands x 150 time steps)."""
+        self._warned_no_keras = False
         try:
             import tensorflow as tf
             model_path = os.path.join(
@@ -34,17 +35,20 @@ class AudioDetector:
             if os.path.exists(model_path):
                 self._keras_model = tf.keras.models.load_model(model_path)
                 self._keras_available = True
-                logger.info("Keras audio CNN model loaded")
+                logger.info("Keras audio CNN model loaded (ASVspoof-trained, 91 mel bands x 150 time steps)")
             else:
                 self._keras_available = False
-                logger.warning("Keras audio model not found at models/audio_model.keras")
+                logger.warning("Keras audio model not found at backend/models/audio_model.keras — using rule-based waveform fallback")
         except Exception as e:
-            logger.warning(f"Keras audio model not available: {e}")
+            logger.warning(f"Keras audio model load failed: {e} — using rule-based waveform fallback")
             self._keras_available = False
 
     def _waveform_score(self, audio_path: str) -> float:
         """Layer A: Keras CNN on mel spectrogram — trained on ASVspoof dataset."""
         if not self._keras_available:
+            if not self._warned_no_keras:
+                logger.warning("Keras audio model unavailable — waveform score returning 0.5 for all audio")
+                self._warned_no_keras = True
             return 0.5
         try:
             import librosa

@@ -6,7 +6,6 @@ import { Preloader } from '@/components/Preloader'
 import CardNav from '@/components/CardNav'
 import GridScan from '@/components/GridScan'
 
-// Import the new cinematic sections
 import { Hero } from '@/components/cinematic/Hero'
 import { RealityVsDeepfake } from '@/components/cinematic/RealityVsDeepfake'
 import { VideoDetection } from '@/components/cinematic/VideoDetection'
@@ -17,7 +16,6 @@ import { LiveDemo } from '@/components/cinematic/LiveDemo'
 import { Features } from '@/components/cinematic/Features'
 import { AboutContact } from '@/components/cinematic/AboutContact'
 
-// Define the nautical/tech navigation items for the new CardNav
 const cardNavItems = [
   {
     label: "Detection",
@@ -53,13 +51,11 @@ export default function Home() {
   const [mounted, setMounted] = useState(false)
   const [isReady, setIsReady] = useState(false)
 
-  // Scroll Progress Indicator across top of page
   const [scrollProgress, setScrollProgress] = useState(0)
 
   useEffect(() => {
     setMounted(true)
     
-    // Smooth scroll logic for progress bar
     const handleScroll = () => {
       const totalScroll = document.documentElement.scrollTop
       const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight
@@ -74,7 +70,7 @@ export default function Home() {
   if (!mounted) return null
 
   return (
-    // We add a 'scroll-smooth' and custom background color to the main container
+   
     <main className="relative min-h-screen bg-black text-white selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden pt-[env(safe-area-inset-top)]" suppressHydrationWarning>
       
       {/* Global Scroll Progress Indicator */}

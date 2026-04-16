@@ -32,14 +32,14 @@ export function LiveDemo() {
     }, 100)
 
     try {
-      const detectionResult = await uploadAndDetect(file)
+      const { result: detectionResult } = await uploadAndDetect(file)
       clearInterval(progressInterval)
       setProgress(100)
-      
+
       setFileStatus('analyzing')
       // Artificial delay for cinematic effect
       await new Promise(resolve => setTimeout(resolve, 1500))
-      
+
       setResult(detectionResult)
       setFileStatus('result')
     } catch (err: any) {
